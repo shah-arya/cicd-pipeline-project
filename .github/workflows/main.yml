@@ -1,26 +1,14 @@
-name: CI Pipeline
+steps:
+  - name: Checkout Code
+    uses: actions/checkout@v3
 
-on:
-  push:
-    branches: [ "main" ]
+  - name: Set up Python
+    uses: actions/setup-python@v4
+    with:
+      python-version: '3.10'
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+  - name: Install Dependencies
+    run: pip install psutil
 
-    steps:
-      # Checkout repository code
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      # Install dependencies
-      - name: Install Dependencies
-        run: echo "Installing dependencies..."
-
-      # Run tests
-      - name: Run Tests
-        run: echo "Running tests..."
-
-      # Build project
-      - name: Build Project
-        run: echo "Build successful!"
+  - name: Run Python Script
+    run: python monitor.py
